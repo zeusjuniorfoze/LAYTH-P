@@ -1,0 +1,16 @@
+LAYTH P — dossier prêt pour Cloudflare Pages
+==============================================
+
+Ne décompresse pas ce ZIP : dépose-le tel quel sur Cloudflare (Workers et Pages > Créer > Pages > Charger les ressources).
+
+Contenu :
+- index.html, manifest.webmanifest, icon-*.png : l'application
+- _worker.js : le serveur (réponses Gemini, transcription de la voix, association des nounours)
+
+Réglages dans Cloudflare (Paramètres du projet > Variables et secrets) :
+- GEMINI_API_KEY (secret) : ta clé créée sur aistudio.google.com  [obligatoire]
+- PEPPER (secret) : le contenu du fichier CONFIDENTIEL_pepper.txt  [pour l'association des nounours]
+- Base D1 liée sous le nom DB  [pour l'association des nounours]
+- GEMINI_MODEL (texte) : seulement si on te le demande
+
+Après chaque réglage, redépose le même ZIP (Déploiements > Créer un déploiement).
